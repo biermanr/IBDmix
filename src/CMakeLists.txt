@@ -36,8 +36,9 @@ target_link_libraries(ibd_segment
 add_library(ibd_collection IBD_Collection.cc
     ${IBDmix_SOURCE_DIR}/include/IBDmix/IBD_Collection.h)
 target_include_directories(ibd_collection PUBLIC ../include)
+find_package(Threads REQUIRED)
 target_link_libraries(ibd_collection
-    genotype_reader ibd_segment ibd_stack)
+    genotype_reader ibd_segment ibd_stack Threads::Threads)
 
 add_executable(ibdmix main.cc)
 target_include_directories(ibdmix PUBLIC ../include)
